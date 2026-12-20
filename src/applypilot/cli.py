@@ -184,7 +184,18 @@ def apply(
         console.print(f"[green]Reset {count} failed job(s) for retry.[/green]")
         return
 
-    # --- Full apply mode ---
+    # Legacy autonomous submission is intentionally disabled in assisted mode.
+    # Utility commands above remain available for historical status corrections.
+    console.print(
+        "[yellow]Browser auto-submission is disabled in this assisted build.[/yellow]\\n"
+        "Prepare and review application materials with: "
+        "[bold]applypilot run score tailor cover pdf[/bold]\\n"
+        "You must submit applications yourself. A restricted browser-preparation "
+        "workflow will be introduced separately."
+    )
+    raise typer.Exit(code=2)
+
+    # --- Legacy full apply mode (unreachable; retained temporarily for reference) ---
 
     # Check 1: Tier 3 required (Claude Code CLI + Chrome)
     check_tier(3, "auto-apply")
