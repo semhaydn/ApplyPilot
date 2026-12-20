@@ -280,9 +280,9 @@ def _setup_ai_features() -> None:
 def _setup_auto_apply() -> None:
     """Explain the assisted-only application workflow."""
     console.print(Panel(
-        "[bold]Step 5: Assisted Applications[/bold]\\n"
-        "ApplyPilot prepares tailored resumes and cover letters for your review.\\n"
-        "It will not log into job sites, solve CAPTCHAs, or submit applications.\\n"
+        "[bold]Step 5: Assisted Applications[/bold]\n"
+        "ApplyPilot prepares tailored resumes and cover letters for your review.\n"
+        "It will not log into job sites, solve CAPTCHAs, or submit applications.\n"
         "Browser-assisted form preparation will be added only with a restricted "
         "interface that technically blocks final submission."
     ))
