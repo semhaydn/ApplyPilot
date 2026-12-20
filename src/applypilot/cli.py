@@ -184,7 +184,18 @@ def apply(
         console.print(f"[green]Reset {count} failed job(s) for retry.[/green]")
         return
 
-    # --- Full apply mode ---
+    # Legacy autonomous submission is intentionally disabled in assisted mode.
+    # Utility commands above remain available for historical status corrections.
+    console.print(
+        "[yellow]Browser auto-submission is disabled in this assisted build.[/yellow]\n"
+        "Prepare and review application materials with: "
+        "[bold]applypilot run score tailor cover pdf[/bold]\n"
+        "You must submit applications yourself. A restricted browser-preparation "
+        "workflow will be introduced separately."
+    )
+    raise typer.Exit(code=2)
+
+    # --- Legacy full apply mode (unreachable; retained temporarily for reference) ---
 
     # Check 1: Tier 3 required (Claude Code CLI + Chrome)
     check_tier(3, "auto-apply")
@@ -419,14 +430,6 @@ def doctor() -> None:
     else:
         results.append(("Node.js (npx)", fail_mark,
                         "Install Node.js 18+ from nodejs.org (needed for auto-apply)"))
-
-    # CapSolver (optional)
-    capsolver = os.environ.get("CAPSOLVER_API_KEY")
-    if capsolver:
-        results.append(("CapSolver API key", ok_mark, "CAPTCHA solving enabled"))
-    else:
-        results.append(("CapSolver API key", "[dim]optional[/dim]",
-                        "Set CAPSOLVER_API_KEY in .env for CAPTCHA solving"))
 
     # --- Render results ---
     console.print()
